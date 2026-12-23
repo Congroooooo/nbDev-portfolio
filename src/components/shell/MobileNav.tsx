@@ -7,7 +7,7 @@ import { site } from "@/content";
 import { useScrollLock } from "@/components/ui/useScrollLock";
 import { ContactBlock, NavGroups } from "./Sidebar";
 
-export function MobileNav() {
+export function MobileNav({ links }: { links: { label: string; href: string }[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -55,7 +55,7 @@ export function MobileNav() {
         className="fixed inset-x-0 top-14 bottom-0 z-40 overflow-y-auto bg-bg px-5 py-8"
       >
         <nav aria-label="Primary">
-          <NavGroups onNavigate={() => setOpen(false)} />
+          <NavGroups links={links} onNavigate={() => setOpen(false)} />
         </nav>
         <div className="mt-10">
           <ContactBlock />

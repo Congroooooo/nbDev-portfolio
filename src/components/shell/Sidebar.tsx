@@ -1,12 +1,20 @@
 import Link from "next/link";
-import { sidebar, site } from "@/content";
+import { sidebar, site, visibleRecommendations } from "@/content";
 import { SmartLink } from "@/components/ui";
 import { ThemeToggle } from "./ThemeToggle";
 
 const linkCls = "font-mono text-[13px] text-mute transition-colors hover:text-fg";
 
 /** Nav groups shared by the desktop sidebar and the mobile drawer. */
-export function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
+type NavLink = { label: string; href: string };
+
+/** Server-only: drops the Recommendations link when production has no real quotes to show. */
+export function getSectionLinks(): NavLink[] {
+  const hasRecs = visibleRecommendations().length > 0;
+  return sidebar.sections.filter((l) => l.href !== "/#recommendations" || hasRecs);
+}
+
+export function NavGroups({ links, onNavigate }: { links: NavLink[]; onNavigate?: () => void }) {
   return (
     <>
       <ul className="space-y-2">
@@ -25,7 +33,7 @@ export function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
       </ul>
       <hr className="my-5 w-32 border-line" />
       <ul className="space-y-2">
-        {sidebar.sections.map((l) => (
+        {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className={linkCls} onClick={onNavigate}>
               {l.label}
@@ -49,7 +57,7 @@ export function ContactBlock() {
   );
 }
 
-export function Sidebar() {
+export function Sidebar({ links }: { links: NavLink[] }) {
   return (
     <aside
       aria-label="Site"
@@ -60,7 +68,7 @@ export function Sidebar() {
           {site.brand}
         </Link>
         <div className="mt-8">
-          <NavGroups />
+          <NavGroups links={links} />
         </div>
       </nav>
       <ContactBlock />
