@@ -7,4 +7,5 @@ export { skillGroups } from './skills';
 export { awards, events } from './recognition';
 export { certificates } from './certificates';
 export { education } from './education';
-export { hero, storyFrames, storyFrameTag, selectedWork, stack, wins, stats, contact, workPage, hackathonsPage, aboutPage, notFound } from './home';
+export { hero, badges, stats, featured, sections, stackPreview, wins, sidebar, workPage, hackathonsPage, aboutPage, notFound } from './home';
+export { recommendations, visibleRecommendations } from './recommendations';

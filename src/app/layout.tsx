@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Geist_Pixel } from "next/font/google";
 import "./globals.css";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { Nav } from "@/components/layout/Nav";
-import { PageTransition } from "@/components/layout/PageTransition";
-import { Footer } from "@/components/layout/Footer";
+import { site } from "@/content";
+import { Sidebar } from "@/components/shell/Sidebar";
+import { MobileNav } from "@/components/shell/MobileNav";
+import { themeScript } from "@/components/shell/theme";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const geistPixel = Geist_Pixel({ variable: "--font-geist-pixel", subsets: ["latin"], weight: "400", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   title: "Nicko Balmes · Junior Software Engineer",
@@ -24,21 +18,42 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${geistPixel.variable} antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a
           href="#main"
-          className="t-label fixed top-3 left-3 z-[100] -translate-y-20 rounded-full bg-accent px-4 py-2 text-ink focus:translate-y-0"
+          className="t-cap fixed top-3 left-3 z-[100] -translate-y-20 rounded-full bg-accent px-4 py-2 text-bg focus:translate-y-0"
         >
           Skip to content
         </a>
-        <SmoothScroll>
-          <Nav />
-          <PageTransition>
-            <main id="main">{children}</main>
-          </PageTransition>
-          <Footer />
-        </SmoothScroll>
+        <MobileNav />
+        <div className="mx-auto flex w-full max-w-[1040px] gap-16 px-5 md:px-10">
+          <Sidebar />
+          <div className="min-w-0 flex-1">
+            <main id="main" className="mx-auto max-w-[var(--col)] pt-10 pb-24 md:pt-16">
+              {children}
+            </main>
+            <footer className="mx-auto flex max-w-[var(--col)] flex-wrap items-center justify-between gap-3 border-t border-line py-8 text-[12px] text-mute">
+              <p>{site.footerLine}</p>
+              <ul className="flex gap-4 font-mono">
+                {site.socials.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} target="_blank" rel="noreferrer" className="hover:text-fg">
+                      {s.label.toLowerCase()} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </footer>
+          </div>
+        </div>
       </body>
     </html>
   );

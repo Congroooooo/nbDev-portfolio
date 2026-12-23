@@ -1,185 +1,166 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #0b0c0c;
-  --color-ink-2: #141615;
-  --color-ink-3: #1d201f;
-  --color-bone: #ecebe6;
-  --color-bone-2: #d2d0c9;
-  --color-mute: #8a8c88;
-  --color-accent: #2ee6a6;
-  --color-accent-ink: #0a8f63;
-  --color-line: rgb(236 235 230 / 0.14);
-  --color-line-l: rgb(11 12 12 / 0.14);
-
-  --font-sans: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --radius-s: 4px;
-  --radius-m: 8px;
-  --radius-l: 16px;
-
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-io: cubic-bezier(0.83, 0, 0.17, 1);
-
-  --breakpoint-md: 768px;
-}
-
-:root {
-  --ink: #0b0c0c;
-  --ink-2: #141615;
-  --ink-3: #1d201f;
-  --bone: #ecebe6;
-  --bone-2: #d2d0c9;
-  --mute: #8a8c88;
+/*
+ * Theme tokens. `data-theme` on <html> is set before paint by the inline
+ * script in layout.tsx when the visitor picked light or dark; with no
+ * attribute the system preference decides.
+ */
+:root,
+[data-theme="dark"] {
+  --bg: #0c0c0f;
+  --surface: #131317;
+  --surface-2: #1a1a1f;
+  --fg: #f4f4f5;
+  --fg-2: #c4c4cc;
+  --mute: #8e8e98; /* 6.1:1 on --bg */
+  --line: rgb(255 255 255 / 0.09);
+  --line-2: rgb(255 255 255 / 0.16);
   --accent: #2ee6a6;
-  --accent-ink: #0a8f63;
-  --line: rgb(236 235 230 / 0.14);
-  --line-l: rgb(11 12 12 / 0.14);
-  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --e-io: cubic-bezier(0.83, 0, 0.17, 1);
-
-  --wrap: 1680px;
-  --pad: 20px;
-  --gut: 24px;
-  --sec: 96px;
-  --nav-h: 72px;
+  --dot: rgb(255 255 255 / 0.07);
+  color-scheme: dark;
 }
 
-@media (min-width: 768px) {
-  :root {
-    --pad: 48px;
-    --sec: 160px;
-    --nav-h: 80px;
+[data-theme="light"] {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f1f1ef;
+  --fg: #0c0c0f;
+  --fg-2: #3a3a40;
+  --mute: #62626b; /* 5.9:1 on --bg */
+  --line: rgb(0 0 0 / 0.09);
+  --line-2: rgb(0 0 0 / 0.18);
+  --accent: #067a54; /* 5.2:1 on --bg */
+  --dot: rgb(0 0 0 / 0.07);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-2: #f1f1ef;
+    --fg: #0c0c0f;
+    --fg-2: #3a3a40;
+    --mute: #62626b;
+    --line: rgb(0 0 0 / 0.09);
+    --line-2: rgb(0 0 0 / 0.18);
+    --accent: #067a54;
+    --dot: rgb(0 0 0 / 0.07);
+    color-scheme: light;
   }
 }
 
-/* Mute text must hold AA (≥4.5:1) on bone; #8a8c88 is only ~2.9:1 there. */
-[data-tone="bone"] {
-  --color-mute: #5c5e5a;
-  --mute: #5c5e5a;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+
+  --font-sans: var(--font-geist-sans), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: var(--font-geist-pixel), var(--font-geist-mono), monospace;
+}
+
+:root {
+  --sidebar: 224px;
+  --col: 680px;
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--bg);
+  color: var(--fg);
   -webkit-text-size-adjust: 100%;
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 15px;
+  line-height: 1.6;
   overflow-x: clip;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--ink);
+  color: var(--bg);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* Layout helpers */
-@utility wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: var(--pad);
+/* Small mono caption used for labels, dates and "ALL X →" links */
+@utility t-cap {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-/* Type scale (desktop → mobile via clamp). Display tracking tight. */
-@utility t-giga {
-  font-size: clamp(64px, 13.3vw, 192px);
-  line-height: 0.84;
-  letter-spacing: -0.045em;
-  font-weight: 400;
-}
-@utility t-mega {
-  font-size: clamp(88px, 11.1vw, 160px);
-  line-height: 0.85;
-  letter-spacing: -0.045em;
-  font-weight: 400;
-}
-@utility t-d1 {
-  font-size: clamp(56px, 7.8vw, 112px);
-  line-height: 0.93;
-  letter-spacing: -0.04em;
-  font-weight: 400;
-}
-@utility t-d2 {
-  font-size: clamp(52px, 6.7vw, 96px);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  font-weight: 400;
-}
-@utility t-d3 {
-  font-size: clamp(44px, 5.6vw, 80px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  font-weight: 400;
-}
-@utility t-h1 {
-  font-size: clamp(40px, 4.4vw, 64px);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  font-weight: 400;
-}
-@utility t-h2 {
-  font-size: clamp(32px, 3.3vw, 48px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 400;
-}
-@utility t-h3 {
-  font-size: clamp(24px, 2.2vw, 32px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  font-weight: 400;
-}
-@utility t-lead {
-  font-size: clamp(18px, 1.4vw, 20px);
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-}
-@utility t-body {
-  font-size: 16px;
-  line-height: 24px;
-}
-@utility t-label {
+@utility t-mono {
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 20px;
-  letter-spacing: 0;
 }
-@utility t-sm {
-  font-size: 12px;
-  line-height: 16px;
+
+/* Faint dot field behind the page, like a halftone screen */
+@utility dot-field {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+}
+
+/*
+ * Halftone portrait: grayscale photo, soft vignette, then a dot screen in the
+ * page colour laid over it so the image reads as printed dots.
+ */
+.halftone {
+  position: relative;
+  isolation: isolate;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 62%, transparent 100%);
+}
+.halftone img {
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
+}
+[data-theme="light"] .halftone img {
+  filter: grayscale(1) contrast(1.05) brightness(1.08);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .halftone img {
+    filter: grayscale(1) contrast(1.05) brightness(1.08);
+  }
+}
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(transparent 0.9px, var(--bg) 1.5px);
+  background-size: 3px 3px;
+  opacity: 0.55;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
